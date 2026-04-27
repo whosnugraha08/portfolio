@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "title": "Brand Identity",
+    "description": "Crafting cohesive visual identities that capture the essence of a brand — from logos and color systems to comprehensive brand guidelines.",
+    "icon": "◆"
+  },
+  {
+    "id": "2",
+    "title": "Illustration",
+    "description": "Creating compelling visual narratives through digital and traditional illustration. From editorial pieces to character design and concept art.",
+    "icon": "✦"
+  },
+  {
+    "id": "3",
+    "title": "Typography",
+    "description": "Designing with type as a primary visual element. Custom lettering, typographic posters, and font pairing strategies that elevate communication.",
+    "icon": "◈"
+  },
+  {
+    "id": "4",
+    "title": "UI/UX Design",
+    "description": "Designing intuitive, beautiful digital interfaces. User research, wireframing, prototyping, and high-fidelity design for web and mobile applications.",
+    "icon": "▣"
+  },
+  {
+    "id": "5",
+    "title": "Editorial Design",
+    "description": "Layout design for magazines, books, and digital publications. Creating visual hierarchies that guide readers through content with elegance.",
+    "icon": "◇"
+  },
+  {
+    "id": "6",
+    "title": "Packaging Design",
+    "description": "Designing packaging that stands out on the shelf and tells a brand story. From concept to production-ready files with structural considerations.",
+    "icon": "⬡"
+  }
+]

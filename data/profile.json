@@ -1,0 +1,20 @@
+{
+  "name": "Alrefae Aditya Nugraha",
+  "firstName": "Alrefae",
+  "title": "Visual Designer & DKV Creative",
+  "tagline": "Design is not decoration. It's communication.",
+  "manifesto": "I believe that great design goes beyond aesthetics — it tells a story, solves a problem, and creates an emotional connection. Every pixel, every curve, every color choice is a deliberate decision that shapes how people feel and interact with the world around them.",
+  "manifestoExtended": "My approach blends editorial precision with creative boldness. I don't just make things look good — I make them resonate. Whether it's a brand identity that captures the soul of a business, or an illustration that stops you mid-scroll, my work is driven by intention and craft.",
+  "stats": [
+    { "value": 3, "suffix": "+", "label": "Years of Experience" },
+    { "value": 20, "suffix": "+", "label": "Projects Completed" },
+    { "value": 10, "suffix": "+", "label": "Happy Clients" }
+  ],
+  "email": "hello@alrefae.com",
+  "social": {
+    "instagram": "https://instagram.com/",
+    "behance": "https://behance.net/",
+    "linkedin": "https://linkedin.com/",
+    "dribbble": "https://dribbble.com/"
+  }
+}

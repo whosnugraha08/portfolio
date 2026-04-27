@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD — Web Portofolio DKV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0d0a;
+    --ink-soft: #3a3630;
+    --ink-muted: #7a756c;
+    --paper: #f9f5ee;
+    --paper-warm: #f0e9da;
+    --accent: #c8411a;
+    --accent-pale: #f5e8e2;
+    --gold: #b8903a;
+    --rule: #d8d0c0;
+    --col-w: 680px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ─────────────────────────────────── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: 'PRD';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    font-size: 200px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    opacity: 0.04;
+    line-height: 1;
+    pointer-events: none;
+    color: var(--paper);
+  }
+  .masthead-inner { max-width: var(--col-w); margin: 0 auto; }
+  .doc-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--paper);
+    margin-bottom: 12px;
+  }
+  .masthead h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .masthead-sub {
+    font-size: 14px;
+    color: rgba(249,245,238,0.5);
+    font-family: 'DM Mono', monospace;
+    margin-top: 24px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .masthead-sub span { display: flex; flex-direction: column; gap: 2px; }
+  .masthead-sub strong { color: rgba(249,245,238,0.9); font-weight: 500; }
+
+  /* ── PROGRESS BAR / TOC ─────────────────────── */
+  .toc-strip {
+    background: var(--ink-soft);
+    padding: 0 40px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .toc-strip::-webkit-scrollbar { display: none; }
+  .toc-inner {
+    max-width: var(--col-w);
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+  }
+  .toc-item {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 14px 20px 14px 0;
+    color: rgba(249,245,238,0.4);
+    position: relative;
+    white-space: nowrap;
+  }
+  .toc-item:not(:last-child)::after {
+    content: '→';
+    margin-left: 20px;
+    color: rgba(249,245,238,0.15);
+  }
+
+  /* ── BODY ───────────────────────────────────── */
+  main { padding: 0 40px 80px; }
+  .section { max-width: var(--col-w); margin: 0 auto; padding: 64px 0 0; }
+  .section + .section { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 64px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  h2 em { font-style: italic; color: var(--ink-muted); }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    margin: 32px 0 12px;
+  }
+
+  p { font-size: 15px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 16px; }
+
+  /* ── OVERVIEW GRID ──────────────────────────── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 28px 0;
+  }
+  .ov-cell {
+    background: var(--paper);
+    padding: 20px 18px;
+  }
+  .ov-cell .lbl { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); font-family: 'DM Mono', monospace; margin-bottom: 6px; }
+  .ov-cell .val { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+  /* ── BIG QUOTE ──────────────────────────────── */
+  .pull-quote {
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    background: var(--accent-pale);
+    margin: 32px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink);
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* ── SECTION LIST ───────────────────────────── */
+  .site-sections { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
+  .site-section-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 0 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .site-section-item:first-child { border-top: 1px solid var(--rule); }
+  .sec-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+  .sec-content {}
+  .sec-name { font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 6px; }
+  .sec-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin: 0; }
+  .sec-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-right: 6px;
+    margin-top: 8px;
+  }
+  .badge-anim { background: #edf5ff; color: #1a5ca8; }
+  .badge-interact { background: #fff3e8; color: #a05210; }
+  .badge-scroll { background: #f2ffe8; color: #3a7010; }
+  .badge-key { background: var(--ink); color: var(--paper); }
+
+  /* ── FEATURE PILLS ──────────────────────────── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .feat-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .feat-icon { font-size: 18px; margin-bottom: 8px; }
+  .feat-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .feat-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+
+  /* ── SCROLL FX TABLE ────────────────────────── */
+  .scroll-fx-list { margin: 20px 0; }
+  .sfx-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .sfx-trigger {
+    flex-shrink: 0;
+    width: 130px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--gold);
+    padding-top: 2px;
+  }
+  .sfx-effect { font-size: 13px; color: var(--ink-soft); }
+
+  /* ── RESPONSIVE SPECS ───────────────────────── */
+  .resp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  @media (max-width: 560px) { .resp-grid { grid-template-columns: 1fr; } }
+  .resp-card {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .resp-card-head {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+  .resp-card-body { padding: 14px; }
+  .resp-spec { font-size: 12px; color: var(--ink-soft); margin-bottom: 6px; }
+  .resp-spec strong { color: var(--ink); display: block; }
+
+  /* ── TECH STACK ─────────────────────────────── */
+  .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .stack-tag {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    background: white;
+  }
+  .stack-tag.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .stack-tag.accent-tag { background: var(--accent-pale); color: var(--accent); border-color: var(--accent); }
+
+  /* ── AESTHETIC MOODBOARD ────────────────────── */
+  .mood-palette { display: flex; gap: 6px; margin: 16px 0; }
+  .swatch { width: 48px; height: 48px; border-radius: 6px; position: relative; }
+  .swatch span {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .type-showcase {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 20px 0;
+  }
+  .type-display {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 52px);
+    line-height: 1.05;
+    color: var(--paper);
+    margin-bottom: 16px;
+  }
+  .type-display em { color: var(--gold); font-style: italic; }
+  .type-body { font-family: 'Syne', sans-serif; font-size: 13px; color: rgba(249,245,238,0.5); }
+
+  /* ── PRIORITY TABLE ─────────────────────────── */
+  .priority-items { margin: 20px 0; }
+  .priority-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .priority-badge {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    min-width: 72px;
+    text-align: center;
+  }
+  .p1 { background: #fde8e8; color: #a32222; }
+  .p2 { background: #fff3e0; color: #8a5010; }
+  .p3 { background: #e8f5e9; color: #256028; }
+  .priority-text { font-size: 13px; color: var(--ink-soft); padding-top: 2px; }
+  .priority-text strong { color: var(--ink); display: block; font-size: 14px; margin-bottom: 2px; }
+
+  /* ── FOOTER ─────────────────────────────────── */
+  .doc-footer {
+    background: var(--ink);
+    color: rgba(249,245,238,0.4);
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    text-align: center;
+    padding: 20px 40px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 600px) {
+    .masthead, main, .toc-strip, .doc-footer { padding-left: 20px; padding-right: 20px; }
+    .toc-inner { gap: 0; }
+    .resp-grid { grid-template-columns: 1fr; }
+    .mood-palette { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="doc-type">Product Requirements Document</div>
+    <h1>Web Portofolio<br><em>DKV Creative</em></h1>
+    <div class="masthead-sub">
+      <span><strong>Versi</strong>1.0</span>
+      <span><strong>Tanggal</strong>April 2025</span>
+      <span><strong>Status</strong>Draft Final</span>
+      <span><strong>Platform</strong>Desktop · Tablet · Mobile</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOC STRIP -->
+<div class="toc-strip">
+  <div class="toc-inner">
+    <div class="toc-item">01 Gambaran Umum</div>
+    <div class="toc-item">02 Estetika & Visi</div>
+    <div class="toc-item">03 Arsitektur Konten</div>
+    <div class="toc-item">04 Animasi & Scroll</div>
+    <div class="toc-item">05 Responsif</div>
+    <div class="toc-item">06 Tech Stack</div>
+    <div class="toc-item">07 Prioritas</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- 01 OVERVIEW -->
+  <div class="section" id="s01">
+    <div class="section-label">01 — Gambaran Umum</div>
+    <h2>Tentang <em>Proyek Ini</em></h2>
+
+    <div class="overview-grid">
+      <div class="ov-cell"><div class="lbl">Jenis Proyek</div><div class="val">Personal Portfolio Website</div></div>
+      <div class="ov-cell"><div class="lbl">Pemilik</div><div class="val">Mahasiswa / Lulusan DKV</div></div>
+      <div class="ov-cell"><div class="lbl">Target Selesai</div><div class="val">6–8 minggu</div></div>
+      <div class="ov-cell"><div class="lbl">Pendekatan Design</div><div class="val">Editorial × Motion</div></div>
+    </div>
+
+    <p>Portofolio ini bukan sekadar galeri karya — ini adalah <strong>pernyataan identitas kreatif</strong>. Sebagai seorang anak DKV, setiap elemen visual di website harus mencerminkan keahlian, taste, dan kepribadian yang tidak bisa ditemukan di template biasa.</p>
+
+    <div class="pull-quote">
+      <p>"Portofolio terbaik bukan yang paling banyak isinya — melainkan yang paling kuat kesan pertamanya. Orang harus merasa 'wow' dalam 3 detik pertama membukanya."</p>
+    </div>
+
+    <h3>Tujuan Utama</h3>
+    <p>Website ini dibuat untuk menarik perhatian klien, art director, recruiter, dan kolaborator kreatif. Portofolio harus terasa seperti sebuah <em>pengalaman</em>, bukan sekedar halaman web.</p>
+
+    <h3>Siapa Pengunjungnya?</h3>
+    <div class="feature-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🎨</div>
+        <div class="feat-title">Recruiter & HRD</div>
+        <div class="feat-desc">Mencari kandidat kreatif untuk agensi atau studio desain. Butuh kesan kuat & kontak yang mudah.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏢</div>
+        <div class="feat-title">Klien Potensial</div>
+        <div class="feat-desc">UMKM, startup, atau individu yang butuh jasa branding, ilustrasi, atau desain grafis.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤝</div>
+        <div class="feat-title">Sesama Kreatif</div>
+        <div class="feat-desc">Desainer lain yang ingin kolaborasi, atau ingin tahu style & proses kerjamu.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎓</div>
+        <div class="feat-title">Dosen / Juri</div>
+        <div class="feat-desc">Untuk keperluan penilaian akademik, pameran, atau kompetisi desain.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 AESTHETIC -->
+  <div class="section" id="s02">
+    <div class="section-label">02 — Estetika & Visi</div>
+    <h2>Arah <em>Visual & Mood</em></h2>
+
+    <p>Website menggunakan pendekatan <strong>Editorial Dark Luxury</strong> — terinspirasi dari majalah mode high-end seperti i-D dan Dazed, dikombinasikan dengan gerakan Brutalist web yang berani. Bukan gelap yang depresif, tapi gelap yang <em>elegan dan dramatis</em>.</p>
+
+    <div class="type-showcase">
+      <div class="type-display">Design<br>is not <em>decoration.</em><br>It's communication.</div>
+      <div class="type-body">Contoh tone of voice & tipografi di hero section</div>
+    </div>
+
+    <h3>Palet Warna Utama</h3>
+    <div class="mood-palette">
+      <div class="swatch" style="background:#0A0A0A;"><span>#0A0A0A<br>Ink Black</span></div>
+      <div class="swatch" style="background:#1A1814;"><span>#1A1814<br>Warm Dark</span></div>
+      <div class="swatch" style="background:#F5EDD8;"><span>#F5EDD8<br>Warm Cream</span></div>
+      <div class="swatch" style="background:#C8411A;"><span>#C8411A<br>Burnt Red</span></div>
+      <div class="swatch" style="background:#B8903A;"><span>#B8903A<br>Old Gold</span></div>
+      <div class="swatch" style="background:#8C7B6B;"><span>#8C7B6B<br>Sand Muted</span></div>
+    </div>
+
+    <h3 style="margin-top: 48px;">Tipografi</h3>
+    <div class="feature-grid">
+      <div class="feat-card">
+        <div class="feat-title">Display — Serif</div>
+        <div class="feat-desc" style="font-family:'Playfair Display',serif; font-size:20px; color:#0f0d0a; margin-top:8px; font-style:italic;">Playfair Display<br>/ Cormorant</div>
+        <div class="feat-desc" style="margin-top:8px;">Untuk heading besar, nama, dan quote yang dramatis.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-title">Body — Geometric Sans</div>
+        <div class="feat-desc" style="font-family:'Syne',sans-serif; font-size:16px; color:#0f0d0a; margin-top:8px; font-weight:600;">SYNE / Neue Montreal</div>
+        <div class="feat-desc" style="margin-top:8px;">Untuk paragraf, label, navigasi. Terasa modern dan clean.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-title">Accent — Monospace</div>
+        <div class="feat-desc" style="font-family:'DM Mono',monospace; font-size:13px; color:#0f0d0a; margin-top:8px;">DM Mono / Courier Prime</div>
+        <div class="feat-desc" style="margin-top:8px;">Untuk nomor, kode, label kategori. Memberi kesan technical-artistic.</div>
+      </div>
+    </div>
+
+    <h3>Referensi Estetika</h3>
+    <p>Gabungan antara: <strong>Awwwards SOTD winners</strong> (gerakan scroll yang wow), <strong>majalah editorial high-fashion</strong> (layout asimetris, tipografi besar berani), dan <strong>studio branding Eropa</strong> (whitespace yang breathable, detail yang presisi). Bukan satu dari tiga — tapi irisan ketiganya.</p>
+  </div>
+
+  <!-- 03 SITE ARCHITECTURE -->
+  <div class="section" id="s03">
+    <div class="section-label">03 — Arsitektur Konten</div>
+    <h2>Struktur <em>Halaman</em></h2>
+
+    <p>Website adalah satu halaman panjang (<strong>single-page, full-scroll</strong>) yang terbagi menjadi beberapa section dengan transisi yang mulus. Tidak ada halaman terpisah kecuali untuk detail proyek.</p>
+
+    <div class="site-sections">
+
+      <div class="site-section-item">
+        <div class="sec-num">01</div>
+        <div class="sec-content">
+          <div class="sec-name">Hero — Kesan Pertama</div>
+          <div class="sec-desc">Nama besar dalam tipografi serif dramatis. Background dark dengan tekstur grain halus atau noise. Sebuah kalimat tagline yang singkat tapi kuat. Cursor custom. Mouse-tracking effect ringan pada teks.</div>
+          <div>
+            <span class="sec-badge badge-anim">Animasi Masuk</span>
+            <span class="sec-badge badge-interact">Mouse Tracking</span>
+            <span class="sec-badge badge-key">First Impression</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-section-item">
+        <div class="sec-num">02</div>
+        <div class="sec-content">
+          <div class="sec-name">Marquee / Ticker — Identity Strip</div>
+          <div class="sec-desc">Baris horizontal auto-scroll berisi skill/value: "Branding · Ilustrasi · Tipografi · DKV · Visual Storytelling ·" yang berjalan terus. Transisi dari hero ke about.</div>
+          <div>
+            <span class="sec-badge badge-anim">Auto Scroll</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-section-item">
+        <div class="sec-num">03</div>
+        <div class="sec-content">
+          <div class="sec-name">About — Manifesto</div>
+          <div class="sec-desc">Bukan sekedar "Saya adalah..." — tapi sebuah manifesto singkat tentang cara pandangmu soal desain. Layout dua kolom: teks kiri, foto/ilustrasi kiri dengan elemen overlapping. Nomor statistik kecil (tahun pengalaman, proyek selesai, dll).</div>
+          <div>
+            <span class="sec-badge badge-scroll">Scroll Reveal</span>
+            <span class="sec-badge badge-interact">Parallax Foto</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-section-item">
+        <div class="sec-num">04</div>
+        <div class="sec-content">
+          <div class="sec-name">Work — Galeri Portofolio</div>
+          <div class="sec-desc">Grid asimetris atau layout masonry. Setiap proyek ditampilkan sebagai kartu besar dengan hover effect yang keren (zoom, overlay teks, warna invert). Klik ke halaman/modal detail proyek. Filter kategori ringan (Branding, Ilustrasi, dll).</div>
+          <div>
+            <span class="sec-badge badge-scroll">Staggered Reveal</span>
+            <span class="sec-badge badge-interact">Hover FX</span>
+            <span class="sec-badge badge-key">Core Section</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-section-item">
+        <div class="sec-num">05</div>
+        <div class="sec-content">
+          <div class="sec-name">Skills / Services</div>
+          <div class="sec-desc">Bukan daftar biasa. Tampilkan layanan dalam format yang menarik — misalnya kartu horizontal yang bisa discroll secara horizontal, atau accordion dengan visual pendukung di kanan. Setiap skill punya ilustrasi ikon kecil.</div>
+          <div>
+            <span class="sec-badge badge-interact">Horizontal Scroll</span>
+            <span class="sec-badge badge-anim">Hover Expand</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-section-item">
+        <div class="sec-num">06</div>
+        <div class="sec-content">
+          <div class="sec-name">Process — Behind The Work</div>
+          <div class="sec-desc">Section opsional tapi powerful: tunjukkan proses kerjamu (research → sketsa → digital → final). Tampilkan dalam format timeline vertikal dengan visual. Ini membedakanmu dari portofolio biasa.</div>
+          <div>
+            <span class="sec-badge badge-scroll">Timeline Scroll</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-section-item">
+        <div class="sec-num">07</div>
+        <div class="sec-content">
+          <div class="sec-name">Contact — Let's Talk</div>
+          <div class="sec-desc">Section contact yang tidak membosankan. Heading besar "Let's make something great." dengan form minimalis atau langsung tampilkan email besar yang bisa diklik. Tambahkan link sosial media dengan hover animation.</div>
+          <div>
+            <span class="sec-badge badge-key">CTA Utama</span>
+            <span class="sec-badge badge-anim">Animasi Masuk</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 04 SCROLL & ANIMATION -->
+  <div class="section" id="s04">
+    <div class="section-label">04 — Scroll & Animasi</div>
+    <h2>Sistem <em>Gerakan & Interaksi</em></h2>
+
+    <p>Setiap gerakan harus terasa <strong>purposeful</strong> — ada alasannya, bukan sekadar efek demi efek. Prinsip: <em>gerakan yang lambat terasa premium, gerakan yang cepat terasa energik.</em> Gabungkan keduanya sesuai konteks section.</p>
+
+    <h3>Scroll Behavior Per Section</h3>
+    <div class="scroll-fx-list">
+      <div class="sfx-item">
+        <div class="sfx-trigger">Hero → Load</div>
+        <div class="sfx-effect">Nama/heading muncul per kata atau per huruf (text split animation). Background fade in dari hitam pekat. Tagline muncul dengan delay 0.5s setelah heading.</div>
+      </div>
+      <div class="sfx-item">
+        <div class="sfx-trigger">Scroll masuk About</div>
+        <div class="sfx-effect">Foto bergerak lebih lambat dari teks (parallax ringan). Teks muncul dari bawah dengan opacity fade. Angka statistik "count up" saat masuk viewport.</div>
+      </div>
+      <div class="sfx-item">
+        <div class="sfx-trigger">Masuk Work Grid</div>
+        <div class="sfx-effect">Kartu proyek muncul satu per satu dengan stagger delay (0.1s antar kartu). Grid terasa "jatuh" ke tempatnya.</div>
+      </div>
+      <div class="sfx-item">
+        <div class="sfx-trigger">Hover pada kartu</div>
+        <div class="sfx-effect">Scale up ringan (1.03), overlay gelap dengan judul proyek, cursor berubah menjadi "View →" custom. Transisi smooth 300ms ease.</div>
+      </div>
+      <div class="sfx-item">
+        <div class="sfx-trigger">Scroll antar section</div>
+        <div class="sfx-effect">Smooth scroll native CSS. Background color bisa bergeser secara subtle saat berpindah section (gelap → terang → gelap).</div>
+      </div>
+      <div class="sfx-item">
+        <div class="sfx-trigger">Marquee strip</div>
+        <div class="sfx-effect">Berjalan terus tanpa henti, lambat dan elegan. Saat di-hover, kecepatan berkurang 50%.</div>
+      </div>
+      <div class="sfx-item">
+        <div class="sfx-trigger">Halaman detail proyek</div>
+        <div class="sfx-effect">Transisi masuk seperti curtain/reveal dari atas atau slide dari kanan. Gambar-gambar muncul dengan stagger saat scroll.</div>
+      </div>
+      <div class="sfx-item">
+        <div class="sfx-trigger">Cursor kustom</div>
+        <div class="sfx-effect">Dot kecil yang mengikuti mouse dengan slight lag (magnetic feel). Membesar saat hover element interaktif. Berubah bentuk di atas gambar portofolio.</div>
+      </div>
+    </div>
+
+    <h3>Prinsip Animasi</h3>
+    <div class="feature-grid">
+      <div class="feat-card">
+        <div class="feat-title">Durasi</div>
+        <div class="feat-desc">Micro-interactions: 200–300ms. Transisi section: 600–800ms. Efek masuk halaman: 1000–1400ms dengan easing.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-title">Easing</div>
+        <div class="feat-desc">Hindari linear. Gunakan cubic-bezier custom atau ease-out untuk reveal. Ease-in-out untuk transisi yang mulus.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-title">Accessibility</div>
+        <div class="feat-desc">Wajib support prefers-reduced-motion: semua animasi dimatikan otomatis untuk pengguna yang sensitif terhadap gerakan.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-title">Performa</div>
+        <div class="feat-desc">Gunakan hanya transform & opacity untuk animasi — tidak menggerakkan properti layout (width, height, top, left) agar tidak memicu reflow.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 RESPONSIVE -->
+  <div class="section" id="s05">
+    <div class="section-label">05 — Responsif</div>
+    <h2>Desain untuk <em>Semua Layar</em></h2>
+
+    <p>Website harus terasa <strong>premium di semua device</strong>. Bukan hanya "bisa dibuka di HP" — tapi benar-benar enak dilihat dan digunakan. Mobile-first approach dalam development, tapi design-first dalam presentation.</p>
+
+    <div class="resp-grid">
+      <div class="resp-card">
+        <div class="resp-card-head">🖥 Desktop</div>
+        <div class="resp-card-body">
+          <div class="resp-spec"><strong>Min Width</strong>1024px ke atas</div>
+          <div class="resp-spec"><strong>Layout</strong>Full two-column, asymmetric grid, large typography</div>
+          <div class="resp-spec"><strong>Cursor</strong>Custom cursor aktif</div>
+          <div class="resp-spec"><strong>Hover FX</strong>Semua hover effects aktif penuh</div>
+          <div class="resp-spec"><strong>Galeri</strong>3–4 kolom asimetris</div>
+        </div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-card-head">📱 Tablet / iPad</div>
+        <div class="resp-card-body">
+          <div class="resp-spec"><strong>Range</strong>600px – 1024px</div>
+          <div class="resp-spec"><strong>Layout</strong>2 kolom atau 1 kolom wide. Navigation tetap elegan.</div>
+          <div class="resp-spec"><strong>Touch</strong>Swipe untuk galeri, tap untuk hover state</div>
+          <div class="resp-spec"><strong>Galeri</strong>2 kolom uniform</div>
+          <div class="resp-spec"><strong>Typography</strong>Scale fluid, tetap terbaca</div>
+        </div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-card-head">📲 Mobile</div>
+        <div class="resp-card-body">
+          <div class="resp-spec"><strong>Range</strong>320px – 599px</div>
+          <div class="resp-spec"><strong>Layout</strong>Single column. Heading diperbesar untuk drama tetap terjaga.</div>
+          <div class="resp-spec"><strong>Nav</strong>Hamburger menu dengan full-screen overlay yang stylish</div>
+          <div class="resp-spec"><strong>Galeri</strong>1 kolom dengan scroll snap</div>
+          <div class="resp-spec"><strong>Animasi</strong>Disederhanakan, tidak dikurangi drastis</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Breakpoint Strategy</h3>
+    <p>Gunakan <strong>fluid typography</strong> dengan CSS <code>clamp()</code> agar teks scale otomatis tanpa banyak breakpoint. Contoh: <code>font-size: clamp(32px, 8vw, 80px)</code> untuk heading hero. Layout grid menggunakan <code>auto-fit/auto-fill</code> agar adaptif natural.</p>
+
+    <h3>Navigation Mobile</h3>
+    <p>Hamburger menu membuka overlay full-screen dengan list link yang besar dan mudah di-tap. Background overlay bisa berupa blur atau solid dark yang muncul dengan animasi. Tutup dengan tap di luar atau tombol close.</p>
+  </div>
+
+  <!-- 06 TECH STACK -->
+  <div class="section" id="s06">
+    <div class="section-label">06 — Tech Stack</div>
+    <h2>Teknologi yang <em>Direkomendasikan</em></h2>
+
+    <h3>Core Framework</h3>
+    <div class="stack-row">
+      <span class="stack-tag primary">Next.js 14</span>
+      <span class="stack-tag primary">React</span>
+      <span class="stack-tag">TypeScript</span>
+      <span class="stack-tag">Tailwind CSS</span>
+    </div>
+    <p>Next.js dipilih karena mendukung SSG (Static Site Generation) untuk performa maksimal, sekaligus mudah di-deploy ke Vercel secara gratis.</p>
+
+    <h3>Animasi & Motion</h3>
+    <div class="stack-row">
+      <span class="stack-tag primary">GSAP</span>
+      <span class="stack-tag accent-tag">Framer Motion</span>
+      <span class="stack-tag">Lenis (smooth scroll)</span>
+      <span class="stack-tag">ScrollTrigger</span>
+    </div>
+    <p><strong>GSAP + ScrollTrigger</strong> adalah kombinasi paling powerful untuk scroll-based animation. <strong>Lenis</strong> menambahkan smooth scroll yang terasa buttery. <strong>Framer Motion</strong> untuk React component transitions.</p>
+
+    <h3>Alternatif (lebih simpel)</h3>
+    <div class="stack-row">
+      <span class="stack-tag">HTML + CSS + Vanilla JS</span>
+      <span class="stack-tag">AOS (Animate on Scroll)</span>
+      <span class="stack-tag">CSS scroll-driven animations</span>
+    </div>
+    <p>Jika tidak familiar dengan React, website ini <em>bisa dibuat dengan HTML/CSS/JS murni</em> dan tetap menghasilkan hasil yang luar biasa. GSAP tersedia gratis untuk proyek personal.</p>
+
+    <h3>Hosting & Deployment</h3>
+    <div class="stack-row">
+      <span class="stack-tag primary">Vercel</span>
+      <span class="stack-tag">Netlify</span>
+      <span class="stack-tag">GitHub Pages</span>
+    </div>
+    <p>Vercel adalah pilihan terbaik — free plan sudah cukup, deployment otomatis dari GitHub, dan performa CDN global.</p>
+
+    <h3>CMS untuk Konten (Opsional)</h3>
+    <div class="stack-row">
+      <span class="stack-tag">Notion API</span>
+      <span class="stack-tag">Sanity.io</span>
+      <span class="stack-tag">JSON flat file</span>
+    </div>
+    <p>Untuk memudahkan update proyek tanpa coding, bisa menggunakan Notion sebagai database proyek yang terhubung ke website via API.</p>
+  </div>
+
+  <!-- 07 PRIORITY -->
+  <div class="section" id="s07">
+    <div class="section-label">07 — Prioritas Pengerjaan</div>
+    <h2>Roadmap & <em>Prioritas</em></h2>
+
+    <p>Dibagi dalam 3 fase berdasarkan urgensi dan impact terhadap kesan pertama pengunjung.</p>
+
+    <h3>Fase 1 — Must Have (Minggu 1–3)</h3>
+    <div class="priority-items">
+      <div class="priority-item">
+        <span class="priority-badge p1">P1 — Kritis</span>
+        <div class="priority-text"><strong>Hero Section</strong>Kesan pertama yang kuat. Heading dramatis, tagline, animasi masuk yang halus.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p1">P1 — Kritis</span>
+        <div class="priority-text"><strong>Work / Galeri</strong>Menampilkan minimal 4–6 proyek terbaik dengan foto berkualitas tinggi.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p1">P1 — Kritis</span>
+        <div class="priority-text"><strong>Contact</strong>Email atau form kontak yang berfungsi. Ini tujuan akhir semua pengunjung.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p1">P1 — Kritis</span>
+        <div class="priority-text"><strong>Fully Responsive</strong>Tampil baik di desktop, tablet, dan mobile tanpa layout yang rusak.</div>
+      </div>
+    </div>
+
+    <h3>Fase 2 — Should Have (Minggu 4–6)</h3>
+    <div class="priority-items">
+      <div class="priority-item">
+        <span class="priority-badge p2">P2 — Penting</span>
+        <div class="priority-text"><strong>About + Manifesto</strong>Ceritakan siapa kamu dan cara pandangmu tentang desain.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p2">P2 — Penting</span>
+        <div class="priority-text"><strong>Scroll Animations</strong>Reveal effects, stagger, parallax ringan. Membuat website terasa premium.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p2">P2 — Penting</span>
+        <div class="priority-text"><strong>Detail Proyek</strong>Halaman atau modal per proyek dengan deskripsi proses dan hasil akhir.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p2">P2 — Penting</span>
+        <div class="priority-text"><strong>Marquee Strip</strong>Identity strip antara hero dan about sebagai transisi yang menarik.</div>
+      </div>
+    </div>
+
+    <h3>Fase 3 — Nice to Have (Minggu 7–8)</h3>
+    <div class="priority-items">
+      <div class="priority-item">
+        <span class="priority-badge p3">P3 — Bonus</span>
+        <div class="priority-text"><strong>Custom Cursor</strong>Cursor dot kustom yang mengikuti mouse dengan magnetic lag effect.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p3">P3 — Bonus</span>
+        <div class="priority-text"><strong>Process Section</strong>Timeline proses kerja untuk membedakan diri dari portofolio biasa.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p3">P3 — Bonus</span>
+        <div class="priority-text"><strong>Dark/Light Toggle</strong>Switch mode gelap/terang yang stylish untuk preferensi pengguna.</div>
+      </div>
+      <div class="priority-item">
+        <span class="priority-badge p3">P3 — Bonus</span>
+        <div class="priority-text"><strong>Page Transitions</strong>Animasi transisi antar halaman yang terasa sinematik.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING NOTE -->
+  <div class="section">
+    <div class="pull-quote" style="border-color: var(--gold); background: #fdf8ee;">
+      <p>"Ingat: website yang paling aesthetic sekalipun tidak berguna jika foto karya yang ditampilkan berkualitas rendah. Investasikan waktu untuk foto/mockup karya yang bagus — itu fondasi dari semuanya."</p>
+    </div>
+    <p style="margin-top: 24px;">Dokumen ini adalah panduan hidup — boleh direvisi seiring proses development berlangsung. Yang paling penting adalah <strong>mulai dari yang paling terlihat</strong>: hero dan galeri. Sisanya bisa diitera.</p>
+  </div>
+
+</main>
+
+<div class="doc-footer">
+  PRD WEB PORTOFOLIO DKV — v1.0 — April 2025 — Dibuat dengan Claude
+</div>
+
+</body>
+</html>
